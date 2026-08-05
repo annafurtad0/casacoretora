@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casa Corretora — Portfólio Privado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --ink:#14140F;
+    --muted:#5C5848;
+    --line:#E7E3DA;
+    --card-bg:#FBFAF7;
+    --accent:#8B6F3D;
+    --accent-deep:#5B4A29;
+    --ok:#3F4A34;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Manrope', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  .wrap{max-width:1240px; margin:0 auto; padding:0 40px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem; letter-spacing:0.22em; text-transform:uppercase;
+    color:var(--muted);
+  }
+
+  /* Header */
+  header{
+    padding:64px 24px 40px;
+    text-align:center;
+    border-bottom:1px solid var(--line);
+  }
+  header .eyebrow{display:block; margin-bottom:22px;}
+  header h1{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(2.6rem, 6vw, 4.6rem);
+    letter-spacing:0.01em;
+    text-transform:uppercase;
+    line-height:1;
+  }
+  header .subtitle{
+    margin:22px auto 0;
+    max-width:38ch;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:1.25rem;
+    color:var(--muted);
+  }
+  header .intro{
+    margin:36px auto 0;
+    max-width:52ch;
+    font-size:0.95rem;
+    line-height:1.75;
+    color:var(--muted);
+  }
+  .stat-row{
+    margin-top:32px;
+    display:flex; justify-content:center; gap:28px; flex-wrap:wrap;
+  }
+  .stat-row span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--ink);
+    padding-bottom:4px;
+    border-bottom:1px solid var(--accent);
+  }
+
+  /* Filter bar */
+  .filter-bar{
+    padding:28px 24px;
+    display:flex; align-items:center; justify-content:space-between;
+    flex-wrap:wrap; gap:16px;
+    border-bottom:1px solid var(--line);
+  }
+  .chips{display:flex; gap:10px; flex-wrap:wrap;}
+  .chip{
+    background:none; border:1px solid var(--line); color:var(--muted);
+    padding:9px 20px; font-size:0.8rem; letter-spacing:0.03em;
+    font-family:'Manrope', sans-serif; cursor:pointer;
+    transition:all .2s ease;
+  }
+  .chip:hover{border-color:var(--ink); color:var(--ink);}
+  .chip.active{background:var(--ink); color:#fff; border-color:var(--ink);}
+  .count-label{
+    font-family:'IBM Plex Mono', monospace; font-size:0.72rem;
+    letter-spacing:0.06em; text-transform:uppercase; color:var(--muted);
+  }
+
+  /* Grid */
+  .grid-section{padding:56px 24px 100px;}
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(320px, 1fr));
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .card{
+    background:var(--bg);
+    display:flex; flex-direction:column;
+    transition:background .25s ease;
+  }
+  .card:hover{background:var(--card-bg);}
+  .card-art{
+    aspect-ratio:4/3;
+    background:var(--card-bg);
+    position:relative;
+    display:flex; align-items:center; justify-content:center;
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  .card-art img{
+    width:100%; height:100%; object-fit:cover;
+    filter:grayscale(45%) contrast(1.05) brightness(0.97);
+    transition:filter .5s ease, transform .5s ease;
+  }
+  .card:hover .card-art img{filter:grayscale(0%) contrast(1.02) brightness(1); transform:scale(1.03);}
+  .card-index{
+    position:absolute; top:16px; left:16px;
+    font-family:'IBM Plex Mono', monospace; font-size:0.7rem;
+    color:var(--muted); letter-spacing:0.05em;
+  }
+  .card-status{
+    position:absolute; top:16px; right:16px;
+    font-family:'IBM Plex Mono', monospace; font-size:0.62rem;
+    letter-spacing:0.06em; text-transform:uppercase;
+    border:1px solid var(--ink); padding:4px 9px;
+    color:var(--ink);
+  }
+  .card-status.negociacao{border-color:var(--muted); color:var(--muted);}
+  .card-body{padding:26px 28px 30px; display:flex; flex-direction:column; gap:6px; flex:1;}
+  .card-body .location{
+    font-family:'IBM Plex Mono', monospace; font-size:0.68rem;
+    letter-spacing:0.08em; text-transform:uppercase; color:var(--accent);
+  }
+  .card-body h3{
+    font-family:'Cormorant Garamond', serif; font-weight:500;
+    font-size:1.55rem; margin-top:4px; line-height:1.15;
+  }
+  .specs{
+    display:flex; gap:16px; margin-top:12px;
+    font-family:'IBM Plex Mono', monospace; font-size:0.75rem;
+    color:var(--muted);
+  }
+  .card-footer{
+    margin-top:22px; padding-top:18px; border-top:1px solid var(--line);
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+  }
+  .price{font-size:0.95rem; letter-spacing:0.01em;}
+  .price small{display:block; font-family:'IBM Plex Mono', monospace; font-size:0.62rem; color:var(--muted); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:3px;}
+  .visit-btn{
+    background:none; border:1px solid var(--ink); color:var(--ink);
+    padding:10px 18px; font-size:0.74rem; letter-spacing:0.06em; text-transform:uppercase;
+    font-family:'Manrope', sans-serif; cursor:pointer; white-space:nowrap;
+    transition:background .2s ease, color .2s ease;
+  }
+  .visit-btn:hover{background:var(--ink); color:#fff;}
+
+  .empty{
+    grid-column:1/-1; text-align:center; padding:80px 20px; color:var(--muted);
+    background:var(--bg);
+  }
+
+  /* Footer */
+  footer{
+    border-top:1px solid var(--line);
+    padding:48px 24px;
+    text-align:center;
+  }
+  footer p{font-size:0.82rem; color:var(--muted); line-height:1.7;}
+  footer .brand{
+    font-family:'Cormorant Garamond', serif; font-style:italic; font-size:1.2rem;
+    margin-bottom:10px;
+  }
+
+  /* Modal */
+  .overlay{
+    position:fixed; inset:0; background:rgba(20,20,15,0.55);
+    display:none; align-items:center; justify-content:center;
+    padding:20px; z-index:50;
+  }
+  .overlay.open{display:flex;}
+  .modal{
+    background:#fff; max-width:440px; width:100%;
+    padding:44px 36px; position:relative; border:1px solid var(--line);
+  }
+  .modal-close{
+    position:absolute; top:18px; right:18px; background:none; border:none;
+    font-size:1.3rem; cursor:pointer; color:var(--muted); line-height:1;
+  }
+  .modal .eyebrow{margin-bottom:8px;}
+  .modal h2{
+    font-family:'Cormorant Garamond', serif; font-style:italic; font-weight:500;
+    font-size:1.7rem; margin-bottom:24px;
+  }
+  .field{margin-bottom:18px;}
+  .field label{
+    display:block; font-family:'IBM Plex Mono', monospace; font-size:0.68rem;
+    letter-spacing:0.06em; text-transform:uppercase; color:var(--muted); margin-bottom:8px;
+  }
+  .field input, .field textarea{
+    width:100%; border:1px solid var(--line); background:none; padding:11px 12px;
+    font-family:'Manrope', sans-serif; font-size:0.9rem; color:var(--ink);
+  }
+  .field textarea{resize:vertical; min-height:70px;}
+  .field input:focus-visible, .field textarea:focus-visible{outline:1px solid var(--ink); outline-offset:1px;}
+  .submit-btn{
+    width:100%; background:var(--ink); color:#fff; border:none; padding:14px;
+    font-size:0.8rem; letter-spacing:0.06em; text-transform:uppercase; cursor:pointer;
+    margin-top:6px; transition:background .2s ease;
+  }
+  .submit-btn:hover{background:var(--accent-deep);}
+  .confirm{display:none; text-align:center; padding:20px 0;}
+  .confirm.show{display:block;}
+  .confirm p{font-size:0.9rem; color:var(--muted); line-height:1.7; margin-top:10px;}
+  .confirm .mark{color:var(--ok); font-size:1.6rem;}
+
+  @media (max-width:640px){
+    header{padding:48px 20px 32px;}
+    .filter-bar{flex-direction:column; align-items:flex-start;}
+    .card-footer{flex-direction:column; align-items:stretch; gap:14px;}
+    .visit-btn{width:100%;}
+  }
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important;} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="eyebrow">Imobiliária Privada</span>
+    <h1>Casa Corretora</h1>
+    <p class="subtitle">Um portfólio restrito de endereços selecionados.</p>
+    <p class="intro">Cada imóvel listado aqui passou por curadoria própria. As visitas são conduzidas de forma reservada, mediante solicitação — não há vitrine pública, não há placas na rua.</p>
+    <div class="stat-row">
+      <span id="totalCount">8 imóveis</span>
+      <span>Acesso mediante solicitação</span>
+      <span>Visitas confidenciais</span>
+    </div>
+  </div>
+</header>
+
+<div class="filter-bar wrap">
+  <div class="chips" id="chips">
+    <button class="chip active" data-cat="todos">Todos</button>
+    <button class="chip" data-cat="casa">Casas</button>
+    <button class="chip" data-cat="apartamento">Apartamentos</button>
+    <button class="chip" data-cat="edificio">Edifícios</button>
+  </div>
+  <span class="count-label" id="resultLabel"></span>
+</div>
+
+<section class="grid-section wrap">
+  <div class="grid" id="grid"></div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand">Casa Corretora</div>
+    <p>Este portfólio é apresentado por indicação. Informações de valor e endereço completo<br>são compartilhadas somente após a solicitação de visita ser aprovada.</p>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="Fechar">×</button>
+    <div id="formView">
+      <span class="eyebrow">Solicitação de visita</span>
+      <h2 id="modalTitle">Imóvel</h2>
+      <form id="visitForm">
+        <div class="field">
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" required>
+        </div>
+        <div class="field">
+          <label for="contato">Telefone ou e-mail</label>
+          <input type="text" id="contato" required>
+        </div>
+        <div class="field">
+          <label for="mensagem">Mensagem (opcional)</label>
+          <textarea id="mensagem" placeholder="Preferência de data e horário..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Enviar solicitação</button>
+      </form>
+    </div>
+    <div class="confirm" id="confirmView">
+      <div class="mark">✓</div>
+      <h2>Solicitação recebida</h2>
+      <p>Nossa equipe entrará em contato em até 24h para confirmar os detalhes da visita.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const properties = [
+    {ref:'A-014', name:'Residência Alto da Serra', cat:'casa', location:'Zona Alta · Bairro Reservado', area:480, quartos:5, price:'R$ 6.800.000', status:'disponível', photo:'https://images.unsplash.com/photo-1757359056339-22968344cce6?auto=format&fit=crop&w=900&q=80'},
+    {ref:'A-021', name:'Casa do Vale', cat:'casa', location:'Vale Sul · Área de Mata', area:310, quartos:4, price:'Sob consulta', status:'negociacao', photo:'https://images.unsplash.com/photo-1756706718604-ef4af3970e33?auto=format&fit=crop&w=900&q=80'},
+    {ref:'A-033', name:'Vila Amendoeira', cat:'casa', location:'Bairro Jardins · Rua Fechada', area:395, quartos:4, price:'R$ 5.200.000', status:'disponível', photo:'https://images.unsplash.com/photo-1757439402268-1da284675170?auto=format&fit=crop&w=900&q=80'},
+    {ref:'B-007', name:'Cobertura Duplex Jardins', cat:'apartamento', location:'Setor Jardins · Andar Alto', area:210, quartos:3, price:'R$ 3.450.000', status:'disponível', photo:'https://images.unsplash.com/photo-1768638687896-35bde623d532?auto=format&fit=crop&w=900&q=80'},
+    {ref:'B-012', name:'Apartamento Mirante', cat:'apartamento', location:'Zona Alta · Vista Aberta', area:165, quartos:3, price:'Sob consulta', status:'negociacao', photo:'https://images.unsplash.com/photo-1711977327114-39dfa1439184?auto=format&fit=crop&w=900&q=80'},
+    {ref:'B-019', name:'Penthouse Aurora', cat:'apartamento', location:'Beira-Rio · Último Andar', area:240, quartos:4, price:'R$ 4.900.000', status:'disponível', photo:'https://images.unsplash.com/photo-1695134992622-5349d2427151?auto=format&fit=crop&w=900&q=80'},
+    {ref:'C-002', name:'Edifício Cristal', cat:'edificio', location:'Distrito Central · Uso Misto', area:2200, quartos:null, price:'Sob consulta', status:'disponível', photo:'https://images.unsplash.com/photo-1776914579657-3396d13eb13e?auto=format&fit=crop&w=900&q=80'},
+    {ref:'C-005', name:'Edifício Monólito', cat:'edificio', location:'Zona Corporativa', area:3100, quartos:null, price:'Sob consulta', status:'negociacao', photo:'https://images.unsplash.com/photo-1627799048600-ab328d27f853?auto=format&fit=crop&w=900&q=80'}
+  ];
+
+  const grid = document.getElementById('grid');
+  const resultLabel = document.getElementById('resultLabel');
+  let activeCat = 'todos';
+
+  function render(){
+    const filtered = properties.filter(p => activeCat === 'todos' || p.cat === activeCat);
+    resultLabel.textContent = filtered.length + (filtered.length === 1 ? ' imóvel' : ' imóveis');
+
+    if(filtered.length === 0){
+      grid.innerHTML = `<div class="empty">Nenhum imóvel nesta categoria no momento.</div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(p => `
+      <article class="card">
+        <div class="card-art">
+          <span class="card-index">Ref. ${p.ref}</span>
+          <span class="card-status ${p.status === 'negociacao' ? 'negociacao' : ''}">${p.status === 'negociacao' ? 'Em negociação' : 'Disponível'}</span>
+          <img src="${p.photo}" alt="${p.name}" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="location">${p.location}</span>
+          <h3>${p.name}</h3>
+          <div class="specs">
+            <span>${p.area} m²</span>
+            ${p.quartos ? `<span>${p.quartos} quartos</span>` : `<span>Edificação completa</span>`}
+          </div>
+          <div class="card-footer">
+            <div class="price"><small>Valor</small>${p.price}</div>
+            <button class="visit-btn" data-name="${p.name}">Solicitar visita</button>
+          </div>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  document.getElementById('chips').addEventListener('click', (e)=>{
+    const btn = e.target.closest('.chip');
+    if(!btn) return;
+    document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+    btn.classList.add('active');
+    activeCat = btn.dataset.cat;
+    render();
+  });
+
+  const overlay = document.getElementById('overlay');
+  const modalTitle = document.getElementById('modalTitle');
+  const formView = document.getElementById('formView');
+  const confirmView = document.getElementById('confirmView');
+  const visitForm = document.getElementById('visitForm');
+
+  grid.addEventListener('click', (e)=>{
+    const btn = e.target.closest('.visit-btn');
+    if(!btn) return;
+    modalTitle.textContent = btn.dataset.name;
+    formView.style.display = 'block';
+    confirmView.classList.remove('show');
+    visitForm.reset();
+    overlay.classList.add('open');
+  });
+
+  document.getElementById('modalClose').addEventListener('click', ()=> overlay.classList.remove('open'));
+  overlay.addEventListener('click', (e)=>{ if(e.target === overlay) overlay.classList.remove('open'); });
+
+  visitForm.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    formView.style.display = 'none';
+    confirmView.classList.add('show');
+  });
+
+  render();
+</script>
+
+</body>
+</html>
